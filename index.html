@@ -4,134 +4,202 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Lumos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Noto+Serif+TC:wght@400;500&display=swap" rel="stylesheet">
   <style>
-    /* ===== 顏色設定：想換色改這裡就好 ===== */
     :root {
       --blue: #D1E9E9;
       --yellow: #FFF8D7;
-      --bg: #FFFFFF;
+      --white: #FFFFFF;
+      --ink: #434343;   /* 文字色：和 Logo 的深灰一致 */
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background: var(--bg);
-      color: #000;
-      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--white);
+      color: var(--ink);
+      font-family: "Noto Serif TC", "PMingLiU", serif;
     }
 
-    /* 最上面的藍色區塊 */
+    /* ===== 上方主視覺 ===== */
     header {
-      margin: 1.3vw 2.2vw 0;
-      height: 15.75vw;
-      min-height: 130px;
+      position: relative;
+      padding: 48px 20px 84px;
       background: var(--blue);
-      border-radius: 10px;
+      border-radius: 0 0 50% 50% / 0 0 48px 48px;
       display: flex;
       justify-content: center;
-      align-items: center;
     }
 
-    /* Logo：圖檔本身不修改，只裁掉顯示時多餘的白邊 */
-    header img {
-      width: 27.8vw;
-      min-width: 220px;
-      aspect-ratio: 556 / 233;
+    .logo-card {
+      position: relative;
+      width: min(420px, 82vw);
+      padding: 14px 20px;
+      background: var(--white);
+      border-radius: 32px;
+      box-shadow: 0 18px 40px rgba(67, 67, 67, 0.10);
+    }
+
+    .logo-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 600 / 260;
       object-fit: cover;
-      object-position: center 57%;
+      object-position: center 49%;
     }
 
-    /* 按鈕列（上下兩條黑線） */
+    /* 裝飾小星星 */
+    .star {
+      position: absolute;
+      width: var(--size);
+      height: var(--size);
+      background: var(--color, var(--white));
+      clip-path: polygon(50% 0, 59% 41%, 100% 50%, 59% 59%, 50% 100%, 41% 59%, 0 50%, 41% 41%);
+      animation: twinkle 4s ease-in-out infinite;
+    }
+    @keyframes twinkle { 50% { opacity: 0.35; transform: scale(0.75); } }
+
+    /* ===== 導覽列 ===== */
     nav {
-      margin: 1.4vw 1.3vw 0;
-      border-top: 3px solid #000;
-      border-bottom: 3px solid #000;
-      padding-bottom: 2.3vw;
+      position: relative;
+      align-self: center;
+      margin-top: -34px;
+      padding: 10px;
       display: flex;
-      justify-content: center;
       flex-wrap: wrap;
-      column-gap: 4.1vw;
-      row-gap: 12px;
+      justify-content: center;
+      gap: 8px;
+      background: var(--white);
+      border-radius: 999px;
+      box-shadow: 0 10px 30px rgba(67, 67, 67, 0.12);
     }
 
     nav a {
-      position: relative;
-      top: -3px;               /* 讓按鈕蓋住上面那條線 */
-      width: 14.5vw;
-      height: 8.4vw;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background: var(--yellow);
-      border-radius: 10px;
-      color: #000;
-      font-size: 3.1vw;
+      padding: 14px 30px;
+      border-radius: 999px;
+      color: var(--ink);
       text-decoration: none;
+      font-size: 17px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
       white-space: nowrap;
-      transition: transform 0.15s, box-shadow 0.15s;
+      background: var(--yellow);
+      transition: transform 0.25s, box-shadow 0.25s, background 0.25s;
     }
 
-    nav a:hover { transform: translateY(-3px); box-shadow: 0 6px 12px rgba(0,0,0,0.12); }
-    nav a.active { box-shadow: 0 4px 10px rgba(0,0,0,0.18); }
+    nav a:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(67, 67, 67, 0.12); }
+    nav a.active { background: var(--blue); }
 
-    /* 下面的藍色標題框 */
-    .page-title {
-      position: relative;
-      top: -1px;
-      width: 41vw;
-      min-width: 220px;
-      height: 8.4vw;
-      min-height: 64px;
+    /* ===== 內容區 ===== */
+    main {
+      flex: 1;
+      width: min(960px, 90vw);
       margin: 0 auto;
-      background: var(--blue);
-      border-radius: 10px;
+      padding: 72px 0 80px;
+      text-align: center;
+    }
+
+    .subtitle {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 22px;
+      letter-spacing: 0.08em;
+      opacity: 0.65;
+    }
+
+    h1 {
+      margin-top: 6px;
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      padding-left: 0.24em;   /* 讓字距加寬後仍置中 */
+    }
+
+    .divider {
       display: flex;
-      justify-content: center;
       align-items: center;
-      font-size: clamp(22px, 3.7vw, 74px);
-      font-weight: normal;
+      justify-content: center;
+      gap: 14px;
+      margin: 22px 0 44px;
+    }
+    .divider::before, .divider::after { content: ""; width: 64px; height: 1px; background: var(--ink); opacity: 0.25; }
+    .divider span { width: 14px; height: 14px; background: #F9ED4F; clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); }
+
+    .page { display: none; line-height: 2.2; }
+    .page.active { display: block; animation: fadeUp 0.5s ease; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } }
+
+    /* 還沒放內容時的佔位框 */
+    .placeholder {
+      padding: 64px 24px;
+      background: var(--yellow);
+      border-radius: 24px;
+      letter-spacing: 0.2em;
     }
 
-    /* 各頁面的內容區 */
-    .page { display: none; padding: 40px 5vw; text-align: center; line-height: 1.8; }
-    .page.active { display: block; }
-
-    /* 手機版 */
-    @media (max-width: 700px) {
-      nav { column-gap: 10px; padding: 0 0 12px; }
-      nav a { top: 0; margin-top: 12px; width: 29%; height: 52px; font-size: 16px; }
+    footer {
+      padding: 28px;
+      background: var(--blue);
+      text-align: center;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 18px;
+      letter-spacing: 0.1em;
     }
+
+    /* ===== 手機版 ===== */
+    @media (max-width: 760px) {
+      nav { width: 92vw; border-radius: 24px; }
+      nav a { flex: 1 1 28%; padding: 12px 6px; text-align: center; font-size: 15px; letter-spacing: 0.06em; }
+      main { padding-top: 48px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
   </style>
 </head>
 <body>
 
   <header>
-    <img src="logo.jpg" alt="Lumos">
+    <i class="star" style="--size:26px; left:14%; top:28%;"></i>
+    <i class="star" style="--size:14px; left:23%; top:62%; --color:#FFF8D7; animation-delay:1s;"></i>
+    <i class="star" style="--size:18px; right:22%; top:22%; --color:#FFF8D7; animation-delay:2s;"></i>
+    <i class="star" style="--size:30px; right:12%; top:54%; animation-delay:0.5s;"></i>
+    <div class="logo-card">
+      <img src="logo.jpg" alt="Lumos">
+    </div>
   </header>
 
   <nav>
-    <a href="#about">公司介紹</a>
-    <a href="#news">最新公告</a>
-    <a href="#concept">商品理念</a>
-    <a href="#shop">商品販售</a>
-    <a href="#contact">聯絡我們</a>
+    <a href="#about" data-en="About Us">公司介紹</a>
+    <a href="#news" data-en="News">最新公告</a>
+    <a href="#concept" data-en="Our Concept">商品理念</a>
+    <a href="#shop" data-en="Shop">商品販售</a>
+    <a href="#contact" data-en="Contact">聯絡我們</a>
   </nav>
 
-  <h1 class="page-title" id="title">公司介紹</h1>
-
   <main>
-    <!-- 之後各頁面的內容，寫在對應的區塊裡面 -->
-    <section class="page" data-page="about"></section>
-    <section class="page" data-page="news"></section>
-    <section class="page" data-page="concept"></section>
-    <section class="page" data-page="shop"></section>
-    <section class="page" data-page="contact"></section>
+    <p class="subtitle" id="subtitle">About Us</p>
+    <h1 id="title">公司介紹</h1>
+    <div class="divider"><span></span></div>
+
+    <!-- 之後把各頁面的內容，換掉對應區塊裡的佔位框 -->
+    <section class="page" data-page="about"><div class="placeholder">內容準備中</div></section>
+    <section class="page" data-page="news"><div class="placeholder">內容準備中</div></section>
+    <section class="page" data-page="concept"><div class="placeholder">內容準備中</div></section>
+    <section class="page" data-page="shop"><div class="placeholder">內容準備中</div></section>
+    <section class="page" data-page="contact"><div class="placeholder">內容準備中</div></section>
   </main>
+
+  <footer>© 2026 Lumos</footer>
 
   <script>
     const links = document.querySelectorAll('nav a');
     const pages = document.querySelectorAll('.page');
-    const title = document.getElementById('title');
 
     function showPage() {
       let id = location.hash.slice(1);
@@ -141,7 +209,10 @@
       links.forEach(a => {
         const on = a.getAttribute('href') === '#' + id;
         a.classList.toggle('active', on);
-        if (on) title.textContent = a.textContent;
+        if (on) {
+          document.getElementById('title').textContent = a.textContent;
+          document.getElementById('subtitle').textContent = a.dataset.en;
+        }
       });
       pages.forEach(p => p.classList.toggle('active', p.dataset.page === id));
     }
