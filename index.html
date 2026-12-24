@@ -1,1 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumos</title>
+  <style>
+    /* ===== 顏色設定：想換色改這裡就好 ===== */
+    :root {
+      --blue: #D1E9E9;
+      --yellow: #FFF8D7;
+      --bg: #FFFFFF;
+    }
 
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: #000;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+
+    /* 最上面的藍色區塊 */
+    header {
+      margin: 1.3vw 2.2vw 0;
+      height: 15.75vw;
+      min-height: 130px;
+      background: var(--blue);
+      border-radius: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Logo：圖檔本身不修改，只裁掉顯示時多餘的白邊 */
+    header img {
+      width: 27.8vw;
+      min-width: 220px;
+      aspect-ratio: 556 / 233;
+      object-fit: cover;
+      object-position: center 57%;
+    }
+
+    /* 按鈕列（上下兩條黑線） */
+    nav {
+      margin: 1.4vw 1.3vw 0;
+      border-top: 3px solid #000;
+      border-bottom: 3px solid #000;
+      padding-bottom: 2.3vw;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      column-gap: 4.1vw;
+      row-gap: 12px;
+    }
+
+    nav a {
+      position: relative;
+      top: -3px;               /* 讓按鈕蓋住上面那條線 */
+      width: 14.5vw;
+      height: 8.4vw;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: var(--yellow);
+      border-radius: 10px;
+      color: #000;
+      font-size: 3.1vw;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    nav a:hover { transform: translateY(-3px); box-shadow: 0 6px 12px rgba(0,0,0,0.12); }
+    nav a.active { box-shadow: 0 4px 10px rgba(0,0,0,0.18); }
+
+    /* 下面的藍色標題框 */
+    .page-title {
+      position: relative;
+      top: -1px;
+      width: 41vw;
+      min-width: 220px;
+      height: 8.4vw;
+      min-height: 64px;
+      margin: 0 auto;
+      background: var(--blue);
+      border-radius: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: clamp(22px, 3.7vw, 74px);
+      font-weight: normal;
+    }
+
+    /* 各頁面的內容區 */
+    .page { display: none; padding: 40px 5vw; text-align: center; line-height: 1.8; }
+    .page.active { display: block; }
+
+    /* 手機版 */
+    @media (max-width: 700px) {
+      nav { column-gap: 10px; padding: 0 0 12px; }
+      nav a { top: 0; margin-top: 12px; width: 29%; height: 52px; font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="logo.jpg" alt="Lumos">
+  </header>
+
+  <nav>
+    <a href="#about">公司介紹</a>
+    <a href="#news">最新公告</a>
+    <a href="#concept">商品理念</a>
+    <a href="#shop">商品販售</a>
+    <a href="#contact">聯絡我們</a>
+  </nav>
+
+  <h1 class="page-title" id="title">公司介紹</h1>
+
+  <main>
+    <!-- 之後各頁面的內容，寫在對應的區塊裡面 -->
+    <section class="page" data-page="about"></section>
+    <section class="page" data-page="news"></section>
+    <section class="page" data-page="concept"></section>
+    <section class="page" data-page="shop"></section>
+    <section class="page" data-page="contact"></section>
+  </main>
+
+  <script>
+    const links = document.querySelectorAll('nav a');
+    const pages = document.querySelectorAll('.page');
+    const title = document.getElementById('title');
+
+    function showPage() {
+      let id = location.hash.slice(1);
+      // 沒有指定頁面時，預設顯示「公司介紹」
+      if (!document.querySelector(`nav a[href="#${id}"]`)) id = 'about';
+
+      links.forEach(a => {
+        const on = a.getAttribute('href') === '#' + id;
+        a.classList.toggle('active', on);
+        if (on) title.textContent = a.textContent;
+      });
+      pages.forEach(p => p.classList.toggle('active', p.dataset.page === id));
+    }
+
+    window.addEventListener('hashchange', showPage);
+    showPage();
+  </script>
+
+</body>
+</html>
