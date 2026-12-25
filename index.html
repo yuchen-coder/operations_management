@@ -156,6 +156,7 @@
     /* ===== 小類別內容 ===== */
     .panel { display: none; }
     .panel.active { display: block; animation: fadeUp 0.5s ease; }
+    .panel h2 + .cards { margin-top: 36px; }
     .panel h2 { font-size: clamp(21px, 3vw, 28px); font-weight: 500; letter-spacing: 0.12em; line-height: 1.6; }
     .panel > p { max-width: 640px; margin: 18px auto 40px; text-align: justify; text-align-last: center; }
 
@@ -178,6 +179,19 @@
       border-bottom: 2px solid var(--blue);
     }
     .card p { font-size: 15px; line-height: 2; }
+
+    /* ===== 商品照片與設計圖 ===== */
+    .gallery { display: grid; gap: 28px; max-width: 720px; margin: 0 auto; }
+    figure {
+      overflow: hidden;
+      background: var(--white);
+      border-radius: 24px;
+      box-shadow: 0 12px 32px rgba(67, 67, 67, 0.10);
+    }
+    figure img { display: block; width: 100%; height: auto; }
+    figcaption { padding: 12px; background: var(--yellow); letter-spacing: 0.14em; }
+    .note { margin-top: 20px; font-size: 13px; opacity: 0.65; }
+    .drawing { max-width: 720px; margin: 0 auto 32px; }
 
     /* 還沒放內容時的佔位框 */
     .placeholder {
@@ -202,8 +216,11 @@
       nav { width: 92vw; border-radius: 24px; }
       nav a { flex: 1 1 28%; padding: 12px 6px; text-align: center; font-size: 15px; letter-spacing: 0.06em; }
       main { padding-top: 48px; }
-      .tabs { gap: 6px 20px; margin-bottom: 36px; }
+      .tabs { gap: 6px 16px; margin-bottom: 36px; }
+      .tabs a { letter-spacing: 0.04em; }
       .cards, .cards.three { grid-template-columns: 1fr; }
+      .cards.specs { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .specs .card { padding: 20px 10px; }
     }
 
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
@@ -273,7 +290,58 @@
       </div>
     </section>
     <section class="page" data-page="news"><div class="placeholder">內容準備中</div></section>
-    <section class="page" data-page="concept"><div class="placeholder">內容準備中</div></section>
+    <section class="page" data-page="concept">
+      <div class="tabs">
+        <a href="#concept/design">設計理念</a>
+        <a href="#concept/feature">產品功能</a>
+        <a href="#concept/usage">使用方式</a>
+        <a href="#concept/size">尺寸規格</a>
+      </div>
+
+      <div class="panel" data-sub="design">
+        <h2>讓防護，融入你的日常穿搭</h2>
+        <p>「防狼警報器項鍊」結合個人防護與日常飾品。我們參考市面上常見的防身警報器，改良外觀與攜帶方式，將警報器縮小並整合至吊墜中，讓安心隨身，也讓穿搭加分。</p>
+        <div class="gallery">
+          <figure><img src="beads-1.jpg" alt="藍色愛心與紫色愛心的串珠款項鍊" loading="lazy"><figcaption>串珠款・藍／紫</figcaption></figure>
+          <figure><img src="beads-2.jpg" alt="白色愛心與黑色愛心的串珠款項鍊" loading="lazy"><figcaption>串珠款・白／黑</figcaption></figure>
+          <figure><img src="classic.jpg" alt="霧黑色與銀色的簡約款項鍊" loading="lazy"><figcaption>簡約款・黑／銀</figcaption></figure>
+        </div>
+        <p class="note">圖片為商品示意圖</p>
+      </div>
+
+      <div class="panel" data-sub="feature">
+        <h2>小小一條項鍊，關鍵時刻大聲求助</h2>
+        <div class="cards">
+          <div class="card"><h3>緊急警報</h3><p>拔除插銷後立即發出高分貝聲響，引起周遭注意</p></div>
+          <div class="card"><h3>直覺操作</h3><p>一拔即響，慌亂時不必尋找開關</p></div>
+          <div class="card"><h3>輕巧便攜</h3><p>警報器藏於吊墜之中，配戴攜帶都方便</p></div>
+          <div class="card"><h3>時尚飾品</h3><p>兼具裝飾性與實用性，讓人願意天天配戴</p></div>
+        </div>
+      </div>
+
+      <div class="panel" data-sub="usage">
+        <h2>一拔，立即發聲</h2>
+        <div class="cards three">
+          <div class="card"><h3>01 日常配戴</h3><p>像一般項鍊一樣戴著出門</p></div>
+          <div class="card"><h3>02 拔除插銷</h3><p>遇到危險或感到威脅時，拔下啟動插銷</p></div>
+          <div class="card"><h3>03 引起注意</h3><p>警報聲響起，有助於嚇阻對方、爭取他人協助</p></div>
+        </div>
+      </div>
+
+      <div class="panel" data-sub="size">
+        <h2>輕巧尺寸，隨身無負擔</h2>
+        <p>以下為串珠款的設計尺寸，點圖片可以放大查看。</p>
+        <figure class="drawing"><a href="design.jpg" target="_blank"><img src="design.jpg" alt="串珠款項鍊的正面、側面與背面設計圖" loading="lazy"></a></figure>
+        <div class="cards three specs">
+          <div class="card"><h3>鍊長</h3><p>約 46 cm（另有延長鍊）</p></div>
+          <div class="card"><h3>警報器直徑</h3><p>1.5 cm</p></div>
+          <div class="card"><h3>外圈串珠直徑</h3><p>2.5 cm</p></div>
+          <div class="card"><h3>總厚度</h3><p>1.25 cm（含揚聲器）</p></div>
+          <div class="card"><h3>揚聲器直徑</h3><p>1.0 cm</p></div>
+          <div class="card"><h3>插銷長度</h3><p>0.5 cm</p></div>
+        </div>
+      </div>
+    </section>
     <section class="page" data-page="shop"><div class="placeholder">內容準備中</div></section>
     <section class="page" data-page="contact"><div class="placeholder">內容準備中</div></section>
   </main>
