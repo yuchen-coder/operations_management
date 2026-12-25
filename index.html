@@ -134,6 +134,51 @@
     .page.active { display: block; animation: fadeUp 0.5s ease; }
     @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } }
 
+    /* ===== 小類別標籤 ===== */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 36px;
+      margin-bottom: 48px;
+    }
+    .tabs a {
+      padding: 8px 4px;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: 0.14em;
+      border-bottom: 3px solid transparent;
+      transition: border-color 0.25s;
+    }
+    .tabs a:hover { border-color: var(--yellow); }
+    .tabs a.active { border-color: var(--blue); font-weight: 500; }
+
+    /* ===== 小類別內容 ===== */
+    .panel { display: none; }
+    .panel.active { display: block; animation: fadeUp 0.5s ease; }
+    .panel h2 { font-size: clamp(21px, 3vw, 28px); font-weight: 500; letter-spacing: 0.12em; line-height: 1.6; }
+    .panel > p { max-width: 640px; margin: 18px auto 40px; text-align: justify; text-align-last: center; }
+
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .cards.three { grid-template-columns: repeat(3, 1fr); }
+    .card {
+      padding: 32px 28px;
+      background: var(--yellow);
+      border-radius: 24px;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(67, 67, 67, 0.10); }
+    .card h3 {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 0 8px;
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      border-bottom: 2px solid var(--blue);
+    }
+    .card p { font-size: 15px; line-height: 2; }
+
     /* 還沒放內容時的佔位框 */
     .placeholder {
       padding: 64px 24px;
@@ -157,6 +202,8 @@
       nav { width: 92vw; border-radius: 24px; }
       nav a { flex: 1 1 28%; padding: 12px 6px; text-align: center; font-size: 15px; letter-spacing: 0.06em; }
       main { padding-top: 48px; }
+      .tabs { gap: 6px 20px; margin-bottom: 36px; }
+      .cards, .cards.three { grid-template-columns: 1fr; }
     }
 
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
@@ -188,7 +235,43 @@
     <div class="divider"><span></span></div>
 
     <!-- 之後把各頁面的內容，換掉對應區塊裡的佔位框 -->
-    <section class="page" data-page="about"><div class="placeholder">內容準備中</div></section>
+    <section class="page" data-page="about">
+      <div class="tabs">
+        <a href="#about/business">經營內容</a>
+        <a href="#about/story">品牌故事</a>
+        <a href="#about/logo">Logo 理念</a>
+      </div>
+
+      <div class="panel" data-sub="business">
+        <h2>讓安全，成為日常配戴的一部分</h2>
+        <p>Lumos 是以女性安全為核心的創新品牌，主打商品「防狼警報器項鍊」，將防護功能融入日常飾品，兼顧美觀、便利與安全。</p>
+        <div class="cards">
+          <div class="card"><h3>目標客群</h3><p>重視人身安全的女性，尤其是學生、通勤族與經常獨自外出者</p></div>
+          <div class="card"><h3>產品特色</h3><p>體積輕巧、方便攜帶、外型時尚，讓人更願意天天配戴</p></div>
+          <div class="card"><h3>銷售方式</h3><p>以網路販售為主，線上即可瀏覽商品、下單與諮詢</p></div>
+          <div class="card"><h3>未來發展</h3><p>拓展更多防護商品，成為全年齡適用的安全品牌</p></div>
+        </div>
+      </div>
+
+      <div class="panel" data-sub="story">
+        <h2>為每一次出門，點亮一份安心</h2>
+        <p>女性人身安全日益受到重視，我們希望防身用品不只實用，也能時尚有型。團隊評估多項構想的實用性、市場需求與可行性後，選定「防狼警報器項鍊」作為主打商品。</p>
+        <div class="cards">
+          <div class="card"><h3>名字由來</h3><p>「Lumos」取自《哈利波特》的照明咒，象徵點亮光芒、照亮黑暗</p></div>
+          <div class="card"><h3>品牌信念</h3><p>讓每個人面對未知風險時，都有保護自己的能力</p></div>
+        </div>
+      </div>
+
+      <div class="panel" data-sub="logo">
+        <h2>為自己點亮一盞燈</h2>
+        <p>星星能為人照明，而我們每個人都是一顆閃亮的星。</p>
+        <div class="cards three">
+          <div class="card"><h3>閃亮的你</h3><p>人人都是一顆星</p></div>
+          <div class="card"><h3>照亮黑暗</h3><p>化作星芒，是我們貫徹的使命</p></div>
+          <div class="card"><h3>星星向榮</h3><p>象徵持續成長、蓬勃發展</p></div>
+        </div>
+      </div>
+    </section>
     <section class="page" data-page="news"><div class="placeholder">內容準備中</div></section>
     <section class="page" data-page="concept"><div class="placeholder">內容準備中</div></section>
     <section class="page" data-page="shop"><div class="placeholder">內容準備中</div></section>
@@ -202,7 +285,8 @@
     const pages = document.querySelectorAll('.page');
 
     function showPage() {
-      let id = location.hash.slice(1);
+      // 網址格式：#大類/小類，例如 #about/story
+      let [id, sub] = location.hash.slice(1).split('/');
       // 沒有指定頁面時，預設顯示「公司介紹」
       if (!document.querySelector(`nav a[href="#${id}"]`)) id = 'about';
 
@@ -215,6 +299,15 @@
         }
       });
       pages.forEach(p => p.classList.toggle('active', p.dataset.page === id));
+
+      // 切換小類別（沒有指定時顯示第一個）
+      const page = document.querySelector(`.page[data-page="${id}"]`);
+      const panels = [...page.querySelectorAll('.panel')];
+      if (!panels.length) return;
+      if (!panels.some(p => p.dataset.sub === sub)) sub = panels[0].dataset.sub;
+      panels.forEach(p => p.classList.toggle('active', p.dataset.sub === sub));
+      page.querySelectorAll('.tabs a').forEach(a =>
+        a.classList.toggle('active', a.getAttribute('href') === `#${id}/${sub}`));
     }
 
     window.addEventListener('hashchange', showPage);
