@@ -7,7 +7,7 @@ const PRICES = {            // 各款價格（數字，例如 390）；null 代�
   'star': 690,
   'circle': 690
 };
-const ORDER_URL = '';       // Google Apps Script 的網址，之後貼在引號裡
+const ORDER_URL = 'https://script.google.com/macros/s/AKfycbxpBC2RZsasQrUOR8ctLC43r7bXUOtU8RKq0eFAr9p7HeAUD7__mI8kaJvpiaukMcSG/exec';       // Google Apps Script 的網址，之後貼在引號裡
 /* ▲▲▲ 只需要改這裡 ▲▲▲ */
 
 (() => {
