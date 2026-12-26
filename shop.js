@@ -89,7 +89,7 @@ const ORDER_URL = 'https://script.google.com/macros/s/AKfycbxpBC2RZsasQrUOR8ctLC
 
   const root = document.getElementById('shop-root');
   root.innerHTML = `<p style="margin-bottom:24px; padding:10px 16px; background:var(--yellow); border-radius:16px; font-size:14px;">
-    ${isHoliday() ? '🎉 節日限定：買 3 送 1（不限款式）<br>' : ''}全館滿 1000 元免運｜<a href="#news" style="color:inherit">折扣碼請看「最新公告」</a></p><div class="chips"></div><div class="goods"></div>`;
+    ${isHoliday() ? '🎉 節日限定：買 3 送 1（不限款式）<br>' : ''}全館滿 1000 元免運<a href="#news" style="color:inherit" id="coupon-link" hidden>｜折扣碼請看「最新公告」</a></p><div class="chips"></div><div class="goods"></div>`;
   document.body.insertAdjacentHTML('beforeend', `
     <button class="btn cart-fab" hidden></button>
     <div class="shade" id="cart" hidden><aside class="drawer">
@@ -229,6 +229,22 @@ const ORDER_URL = 'https://script.google.com/macros/s/AKfycbxpBC2RZsasQrUOR8ctLC
     }
     button.disabled = false;
   });
+
+  // 最新公告的折扣碼：讀試算表裡今天有效的代碼，沒有就不顯示
+  const safe = v => String(v).replace(/[&<>"']/g, ch => `&#${ch.charCodeAt(0)};`);
+  async function showCoupons() {
+    let list = [];
+    try { list = (await (await fetch(`${ORDER_URL}?list`)).json()).list || []; } catch {}
+    $('#coupon-link').hidden = !list.length;
+    $('#coupon-news').innerHTML = list.map(c => `
+      <div class="card" style="margin-bottom:20px;">
+        <h3>本期折扣碼</h3>
+        <p style="font-size:28px; letter-spacing:.2em; word-break:break-all;"><strong>${safe(c.code)}</strong></p>
+        <p>滿 ${Number(c.min)} 元折 ${Number(c.off)} 元，不限款式<br>結帳時於「折扣碼」欄位輸入，可與節日買 3 送 1 併用${c.end ? `<br>使用期限至 ${safe(c.end)}` : ''}</p>
+      </div>`).join('');
+  }
+  window.addEventListener('hashchange', () => { if (location.hash.startsWith('#news')) showCoupons(); });
+  showCoupons();
 
   // 只有在「商品販售」頁顯示購物車按鈕
   const toggle = () => {
