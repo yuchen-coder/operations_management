@@ -2,10 +2,10 @@
 
 /* ▼▼▼ 只需要改這裡 ▼▼▼ */
 const PRICES = {            // 各款價格（數字，例如 390）；null 代表尚未定價
-  'heart': 690,
-  'big-heart': 690,
-  'star': 690,
-  'circle': 690
+  'heart': 850,
+  'big-heart': 850,
+  'star': 850,
+  'circle': 850
 };
 const ORDER_URL = 'https://script.google.com/macros/s/AKfycbxpBC2RZsasQrUOR8ctLC43r7bXUOtU8RKq0eFAr9p7HeAUD7__mI8kaJvpiaukMcSG/exec';       // Google Apps Script 的網址，之後貼在引號裡
 /* ▲▲▲ 只需要改這裡 ▲▲▲ */
