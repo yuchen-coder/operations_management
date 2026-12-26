@@ -295,7 +295,7 @@
         <a href="#concept/design">設計理念</a>
         <a href="#concept/feature">產品功能</a>
         <a href="#concept/usage">使用方式</a>
-        <a href="#concept/size">尺寸規格</a>
+        <a href="#concept/size">產品規格</a>
       </div>
 
       <div class="panel" data-sub="design">
@@ -329,21 +329,39 @@
       </div>
 
       <div class="panel" data-sub="size">
-        <h2>輕巧尺寸，隨身無負擔</h2>
-        <p>以下為串珠款的設計尺寸，點圖片可以放大查看。</p>
+        <h2>產品規格</h2>
+        <p>以下設計圖為串珠款，點圖片可以放大查看。</p>
         <figure class="drawing"><a href="design.jpg" target="_blank"><img src="design.jpg" alt="串珠款項鍊的正面、側面與背面設計圖" loading="lazy"></a></figure>
         <div class="cards three specs">
-          <div class="card"><h3>鍊長</h3><p>約 46 cm（另有延長鍊）</p></div>
+          <div class="card"><h3>鍊長</h3><p>約 46 cm</p></div>
+          <div class="card"><h3>延長鍊</h3><p>3 cm</p></div>
           <div class="card"><h3>警報器直徑</h3><p>1.5 cm</p></div>
-          <div class="card"><h3>外圈串珠直徑</h3><p>2.5 cm</p></div>
-          <div class="card"><h3>總厚度</h3><p>1.25 cm（含揚聲器）</p></div>
+          <div class="card"><h3>外圈直徑</h3><p>2.5 cm</p></div>
+          <div class="card"><h3>本體厚度</h3><p>0.5 cm</p></div>
+          <div class="card"><h3>總厚度</h3><p>0.75 cm（含揚聲器）</p></div>
           <div class="card"><h3>揚聲器直徑</h3><p>1.0 cm</p></div>
           <div class="card"><h3>插銷長度</h3><p>0.5 cm</p></div>
+          <div class="card"><h3>吊環長度</h3><p>1 cm</p></div>
+          <div class="card"><h3>重量</h3><p>8.5 ± 1 g</p></div>
+          <div class="card"><h3>材質</h3><p>醫療鋼<br>（本體、鍊子、外圈）</p></div>
+          <div class="card"><h3>警報音量</h3><p>130 分貝</p></div>
+          <div class="card"><h3>啟動／停止</h3><p>拔出插銷啟動，插回插銷停止</p></div>
+          <div class="card"><h3>持續發聲</h3><p>拔出後持續發聲，插回或電力耗盡時停止</p></div>
+          <div class="card"><h3>電池</h3><p>CR1216，可更換</p></div>
+        </div>
+        <div class="card" style="margin-top: 20px;">
+          <h3>注意事項</h3>
+          <p><strong>防水性（功能）：</strong>可承受濺水和短暫落水，不影響警報器功能</p>
+          <p><strong>保持乾燥（外觀）：</strong>飾品請避免碰水，以免變質</p>
+          <p>遠離化學物質，避免金屬氧化、褪色</p>
+          <p>避免碰撞</p>
+          <p>鈕扣電池請遠離兒童，誤吞有危險</p>
+          <p>請勿貼近耳朵啟動</p>
         </div>
       </div>
     </section>
-    <section class="page" data-page="shop"><div class="placeholder">內容準備中</div></section>
-        <section class="page" data-page="contact">
+    <section class="page" data-page="shop"><div id="shop-root"></div></section>
+    <section class="page" data-page="contact">
       <div class="panel active">
         <h2>有任何問題，歡迎與我們聯絡</h2>
         <p>不論是商品諮詢、訂購問題或合作邀約，都歡迎來信。</p>
@@ -398,6 +416,8 @@
     window.addEventListener('hashchange', showPage);
     showPage();
   </script>
+
+  <script src="shop.js"></script>
 
 </body>
 </html>
