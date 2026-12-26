@@ -93,6 +93,7 @@ const ORDER_URL = '';       // Google Apps Script 的網址，之後貼在引號
         <label>手機號碼<input name="phone" type="tel" pattern="09[0-9]{8}" placeholder="09xxxxxxxx" required></label>
         <label>Email<input name="email" type="email" required></label>
         <label>運送方式</label>
+        <div style="font-size:13px; opacity:.75;">※ 15件以上（含）請選擇宅配</div>
         <label><input type="radio" name="method" value="home" checked> 宅配黑貓（運費 130 元）</label>
         <label><input type="radio" name="method" value="cod"> 7-11 貨到付款（運費 65 元）</label>
         <label><input type="radio" name="method" value="pickup"> 7-11 純取貨（運費 60 元起，依金額）</label>
