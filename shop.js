@@ -23,6 +23,18 @@ const ORDER_URL = 'https://script.google.com/macros/s/AKfycbxpBC2RZsasQrUOR8ctLC
   })));
   const find = id => ITEMS.find(i => i.id === id);
 
+  // 節日買3送1：以下日期的前後各一天（台灣時間）
+  const HOLIDAYS = ['02-14', '03-08', '03-14', '11-11', '12-25'];   // 情人節、婦女節、白色情人節、雙11、聖誕節
+  const QIXI = ['2027-08-08','2028-08-26','2029-08-16','2030-08-05','2031-08-24','2032-08-12','2033-08-01','2034-08-20','2035-08-10','2036-08-28'];   // 七夕（農曆七月初七）對應的國曆日期
+  const isHoliday = () => {
+    const now = Date.now();
+    return [-1, 0, 1].some(d => {
+      const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now + d * 864e5);
+      return HOLIDAYS.includes(day.slice(5)) || QIXI.includes(day);
+    });
+  };
+  let coupon = null;   // 已套用的折扣碼 { code, min, off }
+
   // 瀏覽器儲存（無痕模式等情況讀不到時，就只在本次有效）
   const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
   const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
@@ -31,23 +43,18 @@ const ORDER_URL = 'https://script.google.com/macros/s/AKfycbxpBC2RZsasQrUOR8ctLC
   Object.keys(cart).forEach(id => { if (!find(id)) delete cart[id]; });
   let filter = 'all';
 
-  const money = n => n === null ? '價格未定' : `NT$ ${n}`;
+  const money = n => `NT$ ${n}`;
   const count = () => Object.values(cart).reduce((a, b) => a + b, 0);
-  const subtotal = () => {
-    let sum = 0;
-    for (const [id, q] of Object.entries(cart)) {
-      const p = PRICES[find(id).shape];
-      if (p === null) return null;
-      sum += p * q;
-    }
-    return sum;
-  };
-  const shipping = (method, sub) => {
-    if (method === 'home') return 130;
-    if (method === 'cod') return 65;
-    if (sub === null || sub > 5000) return null;
-    if (sub <= 1000) return 60;
-    return 60 + Math.ceil((sub - 1000) / 1000) * 10;
+  // 金額順序：小計 → 買3送1 → 折扣碼 → 運費（折扣後滿1000免運）
+  const calc = method => {
+    const units = Object.entries(cart).flatMap(([id, q]) => Array(q).fill(PRICES[find(id).shape])).sort((a, b) => a - b);
+    const sub = units.reduce((a, b) => a + b, 0);
+    const freeCount = isHoliday() ? Math.floor(units.length / 4) : 0;
+    const gift = units.slice(0, freeCount).reduce((a, b) => a + b, 0);
+    const off = coupon && sub - gift >= coupon.min ? coupon.off : 0;
+    const amount = sub - gift - off;
+    const fee = amount >= 1000 ? 0 : { home: 130, cod: 65, pickup: 60 }[method];
+    return { sub, freeCount, gift, off, fee, total: amount + fee };
   };
   const METHOD = { home: '宅配（黑貓）', cod: '7-11 貨到付款', pickup: '7-11 純取貨' };
 
@@ -81,7 +88,8 @@ const ORDER_URL = 'https://script.google.com/macros/s/AKfycbxpBC2RZsasQrUOR8ctLC
   </style>`);
 
   const root = document.getElementById('shop-root');
-  root.innerHTML = `<div class="chips"></div><div class="goods"></div>`;
+  root.innerHTML = `<p style="margin-bottom:24px; padding:10px 16px; background:var(--yellow); border-radius:16px; font-size:14px;">
+    ${isHoliday() ? '🎉 節日限定：買 3 送 1（不限款式）<br>' : ''}全館滿 1000 元免運｜<a href="#news" style="color:inherit">折扣碼請看「最新公告」</a></p><div class="chips"></div><div class="goods"></div>`;
   document.body.insertAdjacentHTML('beforeend', `
     <button class="btn cart-fab" hidden></button>
     <div class="shade" id="cart" hidden><aside class="drawer">
@@ -93,15 +101,20 @@ const ORDER_URL = 'https://script.google.com/macros/s/AKfycbxpBC2RZsasQrUOR8ctLC
         <label>手機號碼<input name="phone" type="tel" pattern="09[0-9]{8}" placeholder="09xxxxxxxx" required></label>
         <label>Email<input name="email" type="email" required></label>
         <label>運送方式</label>
-        <div style="font-size:13px; opacity:.75;">※ 15件以上（含）請選擇宅配</div>
+        <div style="font-size:13px; opacity:.75;">※ 滿 1000 元免運<br>※ 15件以上（含）請選擇宅配</div>
         <label><input type="radio" name="method" value="home" checked> 宅配黑貓（運費 130 元）</label>
         <label><input type="radio" name="method" value="cod"> 7-11 貨到付款（運費 65 元）</label>
-        <label><input type="radio" name="method" value="pickup"> 7-11 純取貨（運費 60 元起，依金額）</label>
+        <label><input type="radio" name="method" value="pickup"> 7-11 純取貨（運費 60 元）</label>
+        <label>付款方式</label>
+        <label><input type="radio" name="payment" value="匯款" checked> 匯款（下單後以 Email 提供帳號）</label>
+        <label><input type="radio" name="payment" value="貨到付款"> 貨到付款</label>
         <label><span id="where">收件地址</span><input name="address" required></label>
         <label>備註<textarea name="note" rows="2"></textarea></label>
+        <label>折扣碼<span style="display:flex; gap:8px;"><input id="code" autocomplete="off" placeholder="請輸入折扣碼"><button type="button" class="btn" id="apply" style="white-space:nowrap; padding:0 18px;">套用</button></span></label>
+        <p id="code-msg" role="status" style="font-size:13px"></p>
         <div class="total" id="sum"></div>
         <p style="font-size:12px">您填寫的資料僅用於處理本次訂單。</p>
-        <button class="btn" style="width:100%; padding:12px">送出訂單</button>
+        <button class="btn" id="send" style="width:100%; padding:12px">送出訂單</button>
         <p id="msg" role="status"></p>
       </form>
     </aside></div>
@@ -136,10 +149,19 @@ const ORDER_URL = 'https://script.google.com/macros/s/AKfycbxpBC2RZsasQrUOR8ctLC
       </div>`).join('') || '<p style="margin:24px 0">購物車是空的。</p>';
     form.hidden = !count();
     const method = form.elements.method.value;
-    const sub = subtotal(), fee = shipping(method, sub);
-    $('#sum').innerHTML = `商品小計：${sub === null ? '價格未定' : 'NT$ ' + sub}<br>
-      運費：${fee === null ? (sub === null ? '待價格確定' : '另行確認') : 'NT$ ' + fee}<br>
-      <strong>總金額：${sub === null || fee === null ? '待確認' : 'NT$ ' + (sub + fee)}</strong>`;
+    // 7-11 貨到付款只能貨到付款；純取貨只能匯款；宅配兩種都可以
+    const [bank, cash] = form.querySelectorAll('[name=payment]');
+    bank.disabled = method === 'cod';
+    cash.disabled = method === 'pickup';
+    if (bank.disabled) cash.checked = true;
+    if (cash.disabled) bank.checked = true;
+    const c = calc(method);
+    $('#sum').innerHTML = `商品小計：${money(c.sub)}<br>
+      ${c.gift ? `節日買3送1（送 ${c.freeCount} 條）：−${money(c.gift)}<br>` : ''}
+      ${c.off ? `折扣碼 ${coupon.code}：−${money(c.off)}<br>` : ''}
+      運費：${c.fee ? money(c.fee) : '免運'}<br>
+      <strong>總金額：${money(c.total)}</strong>`;
+    $('#code-msg').textContent = !coupon ? '' : c.off ? `已套用 ${coupon.code}` : `滿 ${coupon.min} 元才能使用 ${coupon.code}`;
     $('#where').textContent = method === 'home' ? '收件地址' : '7-11 門市名稱或店號';
     save('lumos-cart', cart);
   }
@@ -168,26 +190,42 @@ const ORDER_URL = 'https://script.google.com/macros/s/AKfycbxpBC2RZsasQrUOR8ctLC
   });
   form.addEventListener('change', renderCart);
 
+  // 向 Apps Script 查詢折扣碼
+  async function applyCode() {
+    const code = $('#code').value.trim().toUpperCase(), msg = $('#code-msg');
+    coupon = null; renderCart();
+    if (!code) return;
+    msg.textContent = '確認中…';
+    try {
+      const data = await (await fetch(`${ORDER_URL}?code=${encodeURIComponent(code)}`)).json();
+      if (data.ok) { coupon = data; renderCart(); }
+      else msg.textContent = '折扣碼不存在或已過期';
+    } catch {
+      msg.textContent = '目前無法確認折扣碼，請稍後再試';
+    }
+  }
+  $('#apply').addEventListener('click', applyCode);
+  $('#code').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); applyCode(); } });
+
   form.addEventListener('submit', async e => {
     e.preventDefault();
-    const msg = $('#msg'), button = form.querySelector('.btn');
-    const sub = subtotal();
-    if (!ORDER_URL || sub === null) { msg.textContent = '訂單系統尚未啟用，目前還不能下單。'; return; }
+    const msg = $('#msg'), button = $('#send');
+    if (!ORDER_URL) { msg.textContent = '訂單系統尚未啟用，目前還不能下單。'; return; }
     const data = Object.fromEntries(new FormData(form));
-    const fee = shipping(data.method, sub);
+    const c = calc(data.method);
     const order = {
-      ...data, method: METHOD[data.method], subtotal: sub, shipping: fee,
-      total: fee === null ? '待確認' : sub + fee,
-      items: Object.entries(cart).map(([id, q]) => ({ name: find(id).name, qty: q, price: PRICES[find(id).shape] }))
+      ...data, method: METHOD[data.method], code: c.off ? coupon.code : '', total: c.total,
+      items: Object.entries(cart).map(([id, q]) => ({ name: find(id).name, qty: q }))
     };
     button.disabled = true; msg.textContent = '送出中…';
     try {
       const res = await fetch(ORDER_URL, { method: 'POST', body: JSON.stringify(order) });
-      if (!(await res.json()).ok) throw new Error('order rejected');
-      cart = {}; form.reset(); renderCart();
-      $('#lines').innerHTML = '<p style="margin:24px 0">訂單已送出，我們會以 Email 與您聯絡。</p>';
-    } catch {
-      msg.textContent = '送出失敗，請稍後再試，或直接來信與我們聯絡。';
+      const result = await res.json();
+      if (!result.ok) throw new Error(result.msg || '');
+      cart = {}; coupon = null; form.reset(); renderCart(); msg.textContent = '';
+      $('#lines').innerHTML = `<p style="margin:24px 0">訂單已送出！${data.payment === '匯款' ? '匯款資訊會寄到您的 Email。' : '我們會以 Email 與您聯絡。'}</p>`;
+    } catch (err) {
+      msg.textContent = err.message === '折扣碼' ? '折扣碼已失效，請移除或更換後再送出。' : '送出失敗，請稍後再試，或直接來信與我們聯絡。';
     }
     button.disabled = false;
   });
